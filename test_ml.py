@@ -1,28 +1,35 @@
+import numpy as np
 import pytest
-# TODO: add necessary import
+from sklearn.ensemble import RandomForestClassifier
 
-# TODO: implement the first test. Change the function name and input as needed
-def test_one():
-    """
-    # add description for the first test
-    """
-    # Your code here
-    pass
+from ml.model import compute_model_metrics, inference, train_model
 
 
-# TODO: implement the second test. Change the function name and input as needed
-def test_two():
-    """
-    # add description for the second test
-    """
-    # Your code here
-    pass
+@pytest.fixture
+def trained_model():
+    X = np.array([[0, 1], [1, 0], [1, 1], [0, 0]])
+    y = np.array([1, 0, 1, 0])
+    return train_model(X, y), X
 
 
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
-    """
-    # add description for the third test
-    """
-    # Your code here
-    pass
+def test_train_model_returns_random_forest(trained_model):
+    """train_model should return a fitted RandomForestClassifier."""
+    model, _ = trained_model
+    assert isinstance(model, RandomForestClassifier)
+
+
+def test_inference_returns_numpy_array(trained_model):
+    """inference should return a numpy array with one prediction per sample."""
+    model, X = trained_model
+    preds = inference(model, X)
+    assert isinstance(preds, np.ndarray)
+    assert preds.shape == (X.shape[0],)
+
+
+def test_compute_model_metrics_perfect_score():
+    """compute_model_metrics should return 1.0 for all metrics on perfect predictions."""
+    y = np.array([1, 0, 1, 0])
+    precision, recall, fbeta = compute_model_metrics(y, y)
+    assert precision == pytest.approx(1.0)
+    assert recall == pytest.approx(1.0)
+    assert fbeta == pytest.approx(1.0)
