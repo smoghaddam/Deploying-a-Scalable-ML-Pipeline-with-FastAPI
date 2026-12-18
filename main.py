@@ -26,6 +26,7 @@ class Data(BaseModel):
     hours_per_week: int = Field(..., example=40, alias="hours-per-week")
     native_country: str = Field(..., example="United-States", alias="native-country")
 
+
 project_path = os.path.dirname(os.path.abspath(__file__))
 encoder = load_model(os.path.join(project_path, "model", "encoder.pkl"))
 model = load_model(os.path.join(project_path, "model", "model.pkl"))
